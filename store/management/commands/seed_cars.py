@@ -1,0 +1,86 @@
+from django.core.management.base import BaseCommand
+from store.models import CarProduct
+
+
+class Command(BaseCommand):
+    help = 'Seeds the database with 20 luxury and performance car products'
+
+    def handle(self, *args, **kwargs):
+        cars_data = [
+            ("Camry XSE", "Toyota", "Sedan", 2025, 34500.00, 6, "Automatic", "Hybrid",
+             "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80",
+             "Refined midsize grand touring sedan with sport-tuned poise and hybrid efficiency."),
+            ("Civic Type R", "Honda", "Sports", 2025, 45895.00, 3, "Manual", "Gasoline",
+             "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80",
+             "Precision-engineered hot hatch with a high-revving turbocharged VTEC powertrain."),
+            ("RAV4 Prime", "Toyota", "SUV", 2025, 44265.00, 8, "Automatic", "Plug-in Hybrid",
+             "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?auto=format&fit=crop&w=900&q=80",
+             "Versatile all-wheel-drive luxury crossover blending electric torque with long-range capability."),
+            ("Model 3 Performance", "Tesla", "Electric", 2025, 54990.00, 10, "Single-Speed", "Electric",
+             "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80",
+             "Dual-motor electric performance sedan with adaptive damping and instant acceleration."),
+            ("Mustang GT", "Ford", "Sports", 2025, 46560.00, 4, "Manual", "Gasoline",
+             "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=900&q=80",
+             "Iconic naturally aspirated V8 grand tourer with active performance exhaust."),
+            ("F-150 Lariat", "Ford", "Pickup", 2025, 65195.00, 5, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=900&q=80",
+             "Executive full-size pickup combining commanding capability with upscale cabin refinement."),
+            ("CR-V Hybrid", "Honda", "SUV", 2025, 36650.00, 9, "Automatic", "Hybrid",
+             "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",
+             "Composed touring SUV crafted for quiet cabins, effortless highway cruising, and efficiency."),
+            ("Accord Touring", "Honda", "Sedan", 2025, 39300.00, 7, "Automatic", "Hybrid",
+             "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80",
+             "Flagship hybrid sedan featuring tailored seating, crisp dynamics, and modern telemetry."),
+            ("IONIQ 5 N", "Hyundai", "Electric", 2025, 66100.00, 3, "Single-Speed", "Electric",
+             "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80",
+             "High-output electric performance crossover engineered for sharp cornering and endurance."),
+            ("Tucson Limited", "Hyundai", "SUV", 2025, 38645.00, 11, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",
+             "Sculpted modern SUV featuring panoramic glass, surround cameras, and smooth road manners."),
+            ("Mazda3 Turbo", "Mazda", "Sedan", 2025, 33150.00, 6, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+             "Minimalist driver-focused sedan with Kodo design language and turbocharged all-wheel drive."),
+            ("CX-50 Meridian", "Mazda", "SUV", 2025, 41200.00, 5, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+             "Adventure-ready crossover balanced with refined interior materials and all-terrain poise."),
+            ("WRX TR", "Subaru", "Sports", 2025, 41655.00, 4, "Manual", "Gasoline",
+             "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",
+             "Rally-bred sports sedan equipped with symmetrical all-wheel drive and high-capacity brakes."),
+            ("Outback Wilderness", "Subaru", "SUV", 2025, 40355.00, 7, "CVT", "Gasoline",
+             "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+             "Elevated touring wagon-SUV built for rugged escapes with protective cladding and ground clearance."),
+            ("Hilux GR-S", "Toyota", "Pickup", 2025, 48900.00, 6, "Automatic", "Diesel",
+             "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=900&q=80",
+             "Gazoo Racing inspired pickup featuring upgraded suspension tuning and torque-rich diesel power."),
+            ("Ranger Raptor", "Ford", "Pickup", 2025, 55720.00, 3, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80",
+             "Twin-turbo V6 desert-runner pickup with long-travel dampers and selectable drive modes."),
+            ("EV6 GT-Line", "Kia", "Electric", 2025, 52900.00, 5, "Single-Speed", "Electric",
+             "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?auto=format&fit=crop&w=900&q=80",
+             "Fast-charging electric crossover combining athletic proportions with lounge-like cabin space."),
+            ("K5 GT", "Kia", "Sedan", 2025, 33090.00, 8, "Dual-Clutch", "Gasoline",
+             "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
+             "Fastback sport sedan driven by a punchy turbocharged engine and quick-shifting transmission."),
+            ("M3 Competition", "BMW", "Sports", 2025, 80200.00, 2, "Automatic", "Gasoline",
+             "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80",
+             "High-precision M division sports sedan pairing twin-turbo power with unmistakable authority."),
+            ("Model Y Long Range", "Tesla", "Electric", 2025, 47990.00, 12, "Single-Speed", "Electric",
+             "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80",
+             "All-electric performance SUV offering generous cargo utility, clean cabin minimalism, and range."),
+        ]
+
+        CarProduct.objects.all().delete()
+        for item in cars_data:
+            CarProduct.objects.create(
+                name=item[0],
+                brand=item[1],
+                category=item[2],
+                year=item[3],
+                price=item[4],
+                stock=item[5],
+                transmission=item[6],
+                fuel_type=item[7],
+                image_url=item[8],
+                description=item[9],
+            )
+        self.stdout.write(self.style.SUCCESS(f'Successfully seeded {CarProduct.objects.count()} Jhed Royale car products!'))
