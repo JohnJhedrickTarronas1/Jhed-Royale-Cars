@@ -6,7 +6,11 @@ SECRET_KEY = 'django-insecure-jhed-royale-dev-key-change-in-production'
 
 DEBUG = False
 
-ALLOWED_HOSTS = ['tarronas.pythonanywhere.com']
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'tarronas.pythonanywhere.com',
+]
 
 STATIC_URL = '/static/'
 
