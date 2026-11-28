@@ -8,6 +8,10 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['tarronas.pythonanywhere.com']
 
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
